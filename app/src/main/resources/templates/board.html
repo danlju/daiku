@@ -62,7 +62,7 @@
       </a></div>
       <p class="panel-footnote" th:if="${project.syncedAt}" th:text="${'Last refreshed ' + #temporals.format(project.syncedAt, 'MMM d, HH:mm XXX') + (project.archived ? ' · updates paused' : ' · polls every 5 minutes')}"></p>
     </section>
-    <section th:unless="${project.archived}" class="panel new-ticket" id="new-ticket"><div class="eyebrow">CAPTURE AN IMPROVEMENT</div><h2>What should happen next?</h2>
+    <section th:unless="${project.archived}" class="panel new-ticket" id="new-ticket"><div class="eyebrow">CREATE TICKET</div><h2>What should happen next?</h2>
       <form th:action="@{/projects/{id}/tickets(id=${project.id})}" method="post"><input type="hidden" name="_csrf" th:value="${csrf}">
         <label for="title">Title</label><input id="title" name="title" maxlength="200" placeholder="A small, specific improvement" required>
         <label for="description">Description</label><textarea id="description" name="description" maxlength="20000" rows="3" placeholder="What’s the problem, and why does it matter?"></textarea>
